@@ -1,0 +1,19 @@
+# HR ATS — приложение. БД 192.168.90.10, схема hr_schema.
+
+services:
+  app:
+    build: .
+    container_name: hr_ats_app
+    environment:
+      PYTHONPATH: /app
+      # DATABASE_URL подтягивается из env_file: .env
+    command: streamlit run app/main.py --server.address=0.0.0.0
+    volumes:
+      - .:/app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    # Linux: раскомментируйте и задайте DATABASE_URL=postgresql://user:pass@localhost:5432/db
+    # network_mode: "host"
+    restart: on-failure
